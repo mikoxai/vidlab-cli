@@ -52,10 +52,10 @@ test("pricing comparison doc, animation playbook, and all 4 realistic example ph
   assert.match(anim, /480p/);
   assert.match(anim, /720p/);
   for (const img of [
-    "start-frame-1-east-asian.jpg",
-    "start-frame-2-caucasian.jpg",
-    "start-frame-3-south-asian.jpg",
-    "start-frame-4-latina.jpg",
+    "start-frame-1.jpg",
+    "start-frame-2.jpg",
+    "start-frame-3.jpg",
+    "start-frame-4.jpg",
   ]) {
     assert.ok(existsSync(path.join(ROOT, "examples/realistic-images", img)), `missing ${img}`);
   }
