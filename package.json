@@ -34,7 +34,7 @@
   ],
   "homepage": "https://vidlab.ai",
   "scripts": {
-    "test": "node --test \"test/*.test.mjs\"",
+    "test": "node --test",
     "prepack": "node scripts/sync-skill.mjs"
   },
   "bugs": {
