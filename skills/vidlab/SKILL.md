@@ -27,6 +27,16 @@ When the user asks you to set yourself up with VidLab (or to "add VidLab" to you
 - **The CLI.** `npx @vidlab/cli models --kind video`, or install it once with `npm install -g @vidlab/cli`, then `vidlab login`, `vidlab run`, `vidlab get`. `vidlab setup` installs this file for your coding agent.
 - **This file.** Give your coding agent this file: `npx skills add mikoxai/vidlab-cli -g -y` or `npx skills add https://vidlab.ai` (or download `https://vidlab.ai/SKILL.md` into its skills folder).
 
+## Included workflow skills
+
+When installed from `mikoxai/vidlab-cli`, these companion skills pair with this core CLI/API skill:
+
+| Skill | Use it when |
+| - | - |
+| `vidlab-realistic-images` | Generating realistic phone-shot UGC people, product-in-hand stills, photo edits, or realistic video starting frames with **`ugc-image-1`** (`$0.09`, 4K) |
+| `vidlab-animation-frames` | Designing high-taste Pixar-style 3D, claymation, comic, or anime starting frames and animated ads |
+| `vidlab-ugc-video` | Running the full starting-frame (`ugc-image-1`) → video pipeline with **Seedance 2.5**, **VidLab 1.5** (`vidlab-video-flash`), **Gemini Omni 1.2 Flash**, **Kling 4.0**, or `creator-ugc` |
+
 ## Quick CLI workflows
 
 ### Starting frame to video (recommended for realistic UGC & animation ads)

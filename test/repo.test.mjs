@@ -1,20 +1,30 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const EXPECTED_SKILLS = ["vidlab", "vidlab-animation-frames", "vidlab-realistic-images", "vidlab-ugc-video"];
 
-test("skills/vidlab/SKILL.md is valid, has no {ORIGIN} placeholders, and stays synced with skill/SKILL.md", () => {
+test("all skills under skills/*/SKILL.md have valid frontmatter, no placeholders, and core skill stays synced", () => {
+  const dirs = readdirSync(path.join(ROOT, "skills"), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+  assert.deepEqual(dirs, EXPECTED_SKILLS);
+
+  for (const name of dirs) {
+    const text = readFileSync(path.join(ROOT, "skills", name, "SKILL.md"), "utf8");
+    assert.match(text, new RegExp(`^---\\nname: ${name}\\ndescription: .+`), `${name}: frontmatter name must match folder`);
+    assert.ok(!text.includes("{ORIGIN}"), `${name}: must not contain {ORIGIN}`);
+    assert.ok(!/<!--|\bMCP\b|api\/developers\/v1\/mcp/.test(text), `${name}: must not contain MCP markers`);
+  }
+
   const pub = readFileSync(path.join(ROOT, "skills/vidlab/SKILL.md"), "utf8");
   const bundled = readFileSync(path.join(ROOT, "skill/SKILL.md"), "utf8");
-  assert.match(pub, /^---\nname: vidlab\ndescription: /);
-  assert.ok(!pub.includes("{ORIGIN}"), "public skill must not contain {ORIGIN}");
-  assert.ok(pub.includes("https://vidlab.ai/v1"));
-  assert.ok(!/<!--|\bMCP\b|api\/developers\/v1\/mcp/.test(pub));
   assert.equal(bundled.split("{ORIGIN}").join("https://vidlab.ai"), pub);
 });
 
@@ -26,19 +36,23 @@ test(".claude-plugin manifests are valid JSON pointing to mikoxai/vidlab-cli", (
   assert.equal(market.plugins[0].name, "vidlab");
 });
 
-test("scripts/install.sh installs SKILL.md cleanly in --dry-run and --skills-only --dir modes", () => {
+test("scripts/install.sh installs all skills cleanly in --dry-run and --skills-only --dir modes", () => {
   const script = path.join(ROOT, "scripts/install.sh");
   const syntax = spawnSync("bash", ["-n", script], { encoding: "utf8" });
   assert.equal(syntax.status, 0, syntax.stderr);
 
   const dry = spawnSync("bash", [script, "--dry-run"], { encoding: "utf8" });
   assert.equal(dry.status, 0, dry.stderr);
-  assert.match(dry.stdout, /\[dry-run\] install SKILL\.md/);
+  for (const name of EXPECTED_SKILLS) {
+    assert.match(dry.stdout, new RegExp(`\\[dry-run\\] install ${name} ->`));
+  }
 
   const dir = mkdtempSync(path.join(tmpdir(), "vidlab-install-test-"));
   const real = spawnSync("bash", [script, "--skills-only", "--dir", dir], { encoding: "utf8" });
   assert.equal(real.status, 0, real.stderr);
-  const installed = path.join(dir, "SKILL.md");
-  assert.ok(existsSync(installed));
-  assert.equal(readFileSync(installed, "utf8"), readFileSync(path.join(ROOT, "skills/vidlab/SKILL.md"), "utf8"));
+  for (const name of EXPECTED_SKILLS) {
+    const installed = path.join(dir, name, "SKILL.md");
+    assert.ok(existsSync(installed), `expected ${installed}`);
+    assert.equal(readFileSync(installed, "utf8"), readFileSync(path.join(ROOT, "skills", name, "SKILL.md"), "utf8"));
+  }
 });

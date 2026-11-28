@@ -85,6 +85,19 @@ Install mikoxai/vidlab-cli and add the VidLab skill from https://github.com/miko
 
 ---
 
+## Included Agent Skills
+
+Installing this repo gives your coding agent (Claude Code, Codex, Cursor, Grok Bot, or any agent that reads `SKILL.md`) the `vidlab` CLI plus four linked skills:
+
+| Skill | What it teaches your agent |
+| --- | --- |
+| [`vidlab`](skills/vidlab/SKILL.md) | Core VidLab API & CLI skill: find models, quote prices first, upload files, generate video/image/audio, run full-video Systems, and search viral videos. |
+| [`vidlab-realistic-images`](skills/vidlab-realistic-images/SKILL.md) | Generate hyper-realistic phone-shot UGC people, product-in-hand shots, photo edits, and realistic video starting frames with **`ugc-image-1`** (`$0.09`, 4K) instead of bland/blurry frontier image models. |
+| [`vidlab-animation-frames`](skills/vidlab-animation-frames/SKILL.md) | Design high-taste Pixar-style 3D, claymation, comic, and stylized animated starting frames with character consistency, then animate them into ads. |
+| [`vidlab-ugc-video`](skills/vidlab-ugc-video/SKILL.md) | End-to-end starting-frame (`ugc-image-1`) → video pipeline using **Seedance 2.5**, **VidLab 1.5** (`vidlab-video-flash`), **Gemini Omni 1.2 Flash**, **Kling 4.0**, or `creator-ugc`. |
+
+---
+
 ## Set your API key
 
 Create a key at **[vidlab.ai/api-keys](https://vidlab.ai/api-keys)** and add credit at **[vidlab.ai/credits](https://vidlab.ai/credits)**.
@@ -208,7 +221,7 @@ vidlab balance
 | --- | --- |
 | [`bin/vidlab.mjs`](bin/vidlab.mjs) | Executable `vidlab` entrypoint (Node 18.17+, zero dependencies) |
 | [`lib/`](lib/) | CLI implementation (`commands`, `client`, `setup`, `systems`, `credentials`, `args`) |
-| [`skills/vidlab/SKILL.md`](skills/vidlab/SKILL.md) | Agent skill discovered by `npx skills add mikoxai/vidlab-cli` and Claude Code plugins |
+| [`skills/`](skills/) | Four agent skills (`vidlab`, `vidlab-realistic-images`, `vidlab-animation-frames`, `vidlab-ugc-video`) discovered by `npx skills add mikoxai/vidlab-cli` and Claude Code plugins |
 | [`skill/SKILL.md`](skill/SKILL.md) | Bundled offline copy used by `vidlab setup` and `vidlab skill install` |
 | [`scripts/install.sh`](scripts/install.sh) | One-command installer for `@vidlab/cli` + agent skills |
 | [`.claude-plugin/`](.claude-plugin/) | Claude Code plugin & marketplace manifests |
