@@ -19,6 +19,12 @@ test("all skills under skills/*/SKILL.md have valid frontmatter, no placeholders
   for (const name of dirs) {
     const text = readFileSync(path.join(ROOT, "skills", name, "SKILL.md"), "utf8");
     assert.match(text, new RegExp(`^---\\nname: ${name}\\ndescription: .+`), `${name}: frontmatter name must match folder`);
+    const descMatch = text.match(/^---\nname: [^\n]+\ndescription: ([^\n]+)\n---/);
+    assert.ok(descMatch, `${name}: frontmatter must be valid 2-line YAML`);
+    const descVal = descMatch[1];
+    if (!descVal.startsWith('"') && !descVal.startsWith("'")) {
+      assert.ok(!descVal.includes(": "), `${name}: unquoted YAML description must not contain ': '`);
+    }
     assert.ok(!text.includes("{ORIGIN}"), `${name}: must not contain {ORIGIN}`);
     assert.ok(!/<!--|\bMCP\b|api\/developers\/v1\/mcp/.test(text), `${name}: must not contain MCP markers`);
   }

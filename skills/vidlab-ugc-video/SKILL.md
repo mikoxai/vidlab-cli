@@ -1,6 +1,6 @@
 ---
 name: vidlab-ugc-video
-description: End-to-end AI UGC and short-form ad video pipeline on VidLab: generate a realistic starting frame with ugc-image-1 ($0.09), then animate it with Seedance 2.5, VidLab 1.5 (vidlab-video-flash), Gemini Omni 1.2 Flash, or Kling 4.0 — or run a full Creator UGC system ad. Use whenever the user wants to make a realistic AI UGC video, talking-head ad, product demo clip, or convert a starting frame into high-performing short-form video at the lowest API cost.
+description: End-to-end AI UGC and short-form ad video pipeline on VidLab — generate a realistic starting frame with ugc-image-1 ($0.09), then animate it with Seedance 2.5, VidLab 1.5 (vidlab-video-flash), Gemini Omni 1.2 Flash, or Kling 4.0, or run a full Creator UGC system ad. Use whenever the user wants to make a realistic AI UGC video, talking-head ad, product demo clip, or convert a starting frame into high-performing short-form video at the lowest API cost.
 ---
 
 # Starting Frame → Realistic AI Video Pipeline
