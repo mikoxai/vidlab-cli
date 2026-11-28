@@ -36,6 +36,20 @@ test(".claude-plugin manifests are valid JSON pointing to mikoxai/vidlab-cli", (
   assert.equal(market.plugins[0].name, "vidlab");
 });
 
+test("pricing comparison doc and all 4 realistic example photos exist", () => {
+  const pricing = readFileSync(path.join(ROOT, "docs/pricing-comparison.md"), "utf8");
+  assert.match(pricing, /Seedance 2\.5/);
+  assert.match(pricing, /100 free videos on VidLab 1\.5/i);
+  for (const img of [
+    "start-frame-1-east-asian.jpg",
+    "start-frame-2-caucasian.jpg",
+    "start-frame-3-south-asian.jpg",
+    "start-frame-4-latina.jpg",
+  ]) {
+    assert.ok(existsSync(path.join(ROOT, "examples/realistic-images", img)), `missing ${img}`);
+  }
+});
+
 test("scripts/install.sh installs all skills cleanly in --dry-run and --skills-only --dir modes", () => {
   const script = path.join(ROOT, "scripts/install.sh");
   const syntax = spawnSync("bash", ["-n", script], { encoding: "utf8" });

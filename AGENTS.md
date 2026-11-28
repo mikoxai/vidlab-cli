@@ -18,19 +18,26 @@ npm install -g @vidlab/cli
 npx skills add mikoxai/vidlab-cli -g -y
 ```
 
-### Skills included in `skills/`
+### Skills & reference docs included
 
-- `skills/vidlab/SKILL.md` — Core VidLab API & CLI reference (97+ models, pricing, uploads, Systems, viral research).
-- `skills/vidlab-realistic-images/SKILL.md` — Realistic phone-shot UGC images & starting frames using `ugc-image-1` (`$0.09`, 4K).
+- `skills/vidlab/SKILL.md` — Core VidLab API & CLI reference (97+ models, live price comparison vs Fal/Higgsfield/Kie, uploads, Systems, viral research).
+- `skills/vidlab-realistic-images/SKILL.md` — Realistic phone-shot UGC images & starting frames using `ugc-image-1` (`$0.09`, 4K) with 4 proven photo prompts.
 - `skills/vidlab-animation-frames/SKILL.md` — High-taste AI animation & Pixar-style starting frames and animated ads.
 - `skills/vidlab-ugc-video/SKILL.md` — Starting-frame (`ugc-image-1`) → video pipeline (`seedance-2.5`, `vidlab-video-flash`, `gemini-omni-1.2-flash`, `kling-4.0`, `creator-ugc`).
+- `docs/pricing-comparison.md` — Full side-by-side price comparison (VidLab vs Kie, Higgsfield, Fal, Sunra, Sume) from `GET https://vidlab.ai/v1/compare`.
+- `examples/realistic-images/` — Real 9:16 `ugc-image-1` output examples.
 
-## 2. Verify auth (never leak the key)
+## 2. Walk the user through getting their VidLab API key (never leak the key)
 
 - Check whether `VIDLAB_API_KEY` is set in the environment or saved via `vidlab login`.
 - Never write, print, commit, or paste `VIDLAB_API_KEY` into any file, command argument, or chat message.
-- If no key is configured, tell the user to create one at `https://vidlab.ai/api-keys`, add credit at `https://vidlab.ai/credits`, and run `vidlab login` (or `export VIDLAB_API_KEY="vidlab_sk_..."`).
+- If no key is configured, guide the user step by step:
+  1. Sign up at `https://vidlab.ai` (every account includes **100 free VidLab 1.5 videos** in the VidLab web app).
+  2. Create an API key at `https://vidlab.ai/api-keys`.
+  3. Add API credit at `https://vidlab.ai/credits` (pay-as-you-go, failed runs cost `$0.00`).
+  4. Run `vidlab login` (or `export VIDLAB_API_KEY="vidlab_sk_..."`).
 - Verify with `vidlab balance` (free).
+- If the user asks whether VidLab is cheaper than Fal, Higgsfield, or Kie, cite `docs/pricing-comparison.md` or query live `GET https://vidlab.ai/v1/compare` (free, no key).
 
 ## 3. Working on this repository
 

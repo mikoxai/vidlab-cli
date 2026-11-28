@@ -98,15 +98,90 @@ Installing this repo gives your coding agent (Claude Code, Codex, Cursor, Grok B
 
 ---
 
-## Set your API key
+## Step-by-step: get your VidLab API key
 
-Create a key at **[vidlab.ai/api-keys](https://vidlab.ai/api-keys)** and add credit at **[vidlab.ai/credits](https://vidlab.ai/credits)**.
+> **Bonus:** Every VidLab account also includes **100 free videos on VidLab 1.5** inside the VidLab web app at **[vidlab.ai](https://vidlab.ai)** (API/CLI calls to `vidlab-video-flash` bill from your API wallet at just **$0.02/sec**).
 
-- **Interactive (recommended):** `vidlab login` saves the key in the macOS Keychain or Linux Secret Service (or a `0600` file under `~/.config/vidlab`).
-- **Environment variable (agents & CI):** `export VIDLAB_API_KEY="vidlab_sk_..."` (`VIDLAB_API_KEY` always takes priority when set).
-- **Check it works (free):** `vidlab balance`
+1. **Sign up** at **[vidlab.ai](https://vidlab.ai)**.
+2. **Create an API key** at **[vidlab.ai/api-keys](https://vidlab.ai/api-keys)**.
+3. **Add pay-as-you-go credit** at **[vidlab.ai/credits](https://vidlab.ai/credits)** (no subscription, no seats, failed runs cost `$0.00`).
+4. **Save your key:**
+   - **Interactive (recommended):** `vidlab login` saves it safely in macOS Keychain or Linux Secret Service (or a `0600` file under `~/.config/vidlab`).
+   - **Environment variable (agents & CI):** `export VIDLAB_API_KEY="vidlab_sk_..."` (`VIDLAB_API_KEY` always wins when set).
+5. **Verify it works (free):** `vidlab balance`
 
-> Never paste your API key into a chat, commit, or file. Both the CLI and the agent skill read `VIDLAB_API_KEY` from your environment or keychain only.
+> Never paste your API key into a chat, commit, or file. Both the CLI and the agent skills read `VIDLAB_API_KEY` from your environment or keychain only.
+
+---
+
+## Real `ugc-image-1` photo examples + exact prompts
+
+Every image below was generated pure text-to-image on **VidLab UGC Image 1** (`ugc-image-1`, `aspect_ratio: 9:16`, **$0.09 per 4K image**) — no reference image needed.
+
+| Frame 1 — East Asian | Frame 2 — White / Caucasian | Frame 3 — South Asian | Frame 4 — Latina / Hispanic |
+| :---: | :---: | :---: | :---: |
+| <img src="examples/realistic-images/start-frame-1-east-asian.jpg" width="200" alt="VidLab ugc-image-1 example 1: East Asian"> | <img src="examples/realistic-images/start-frame-2-caucasian.jpg" width="200" alt="VidLab ugc-image-1 example 2: White / Caucasian"> | <img src="examples/realistic-images/start-frame-3-south-asian.jpg" width="200" alt="VidLab ugc-image-1 example 3: South Asian"> | <img src="examples/realistic-images/start-frame-4-latina.jpg" width="200" alt="VidLab ugc-image-1 example 4: Latina / Hispanic"> |
+
+<details>
+<summary><b>Prompt 1 — East Asian</b> (<code>ugc-image-1</code> · <code>9:16</code> · $0.09)</summary>
+
+```text
+Young East Asian Korean-American woman in her early 20s with fair warm glowing skin, expressive dark almond eyes, soft natural Korean-glam makeup, long voluminous dark espresso-brown loose wavy hair parted slightly off-center cascading over both shoulders, glossy nude-pink lips slightly parted mid-sentence talking candidly to the camera. Vertical 9:16 candid front-facing iPhone selfie photograph taken inside a parked modern luxury car on a bright sunny California afternoon. Sitting in the black perforated leather front seat with subtle stitching and white-cream leather side bolster trim, dark charcoal headliner, open panoramic glass sunroof directly overhead showing bright clear blue sky, tall green palm tree fronds, and leafy green trees outside; soft-focus trees and sunlit buildings visible through the rear and side windows. Wearing a fitted white ribbed scoop-neck tank top, a delicate thin gold chain necklace with a small white mother-of-pearl four-leaf clover pendant, and tiny stud earrings. Chest-up framing, one arm extended slightly toward the lower-right foreground holding the phone, looking straight into the front camera lens. Warm natural afternoon sunlight streaming through the sunroof and windshield, realistic skin pores and natural texture, authentic unedited smartphone UGC car-talk video frame. Completely clean raw photograph with no text, no captions, no words, no watermarks, no icons, and no UI overlays.
+```
+</details>
+
+<details>
+<summary><b>Prompt 2 — White / Caucasian</b> (<code>ugc-image-1</code> · <code>9:16</code> · $0.09)</summary>
+
+```text
+Young White Caucasian woman in her early 20s with light sun-kissed fair skin, light hazel-blue eyes, soft natural glam makeup, long voluminous honey-blonde loose wavy hair parted slightly off-center cascading over both shoulders, glossy pink-nude lips slightly parted mid-sentence talking candidly to the camera. Vertical 9:16 candid front-facing iPhone selfie photograph taken inside a parked modern luxury car on a bright sunny California afternoon. Sitting in the black perforated leather front seat with subtle stitching and white-cream leather side bolster trim, dark charcoal headliner, open panoramic glass sunroof directly overhead showing bright clear blue sky, tall green palm tree fronds, and leafy green trees outside; soft-focus trees and sunlit buildings visible through the rear and side windows. Wearing a fitted white ribbed scoop-neck tank top, a delicate thin gold chain necklace with a small white mother-of-pearl four-leaf clover pendant, and tiny stud earrings. Chest-up framing, one arm extended slightly toward the lower-right foreground holding the phone, looking straight into the front camera lens. Warm natural afternoon sunlight streaming through the sunroof and windshield, realistic skin pores and natural texture, authentic unedited smartphone UGC car-talk video frame. Completely clean raw photograph with no text, no captions, no words, no watermarks, no icons, and no UI overlays.
+```
+</details>
+
+<details>
+<summary><b>Prompt 3 — South Asian</b> (<code>ugc-image-1</code> · <code>9:16</code> · $0.09)</summary>
+
+```text
+Young South Asian Indian-American woman in her early 20s with warm medium-brown glowing skin, expressive dark brown eyes, defined natural brows, soft natural glam makeup, long voluminous jet-black loose wavy hair parted slightly off-center cascading over both shoulders, glossy rose-nude lips slightly parted mid-sentence talking candidly to the camera. Vertical 9:16 candid front-facing iPhone selfie photograph taken inside a parked modern luxury car on a bright sunny California afternoon. Sitting in the black perforated leather front seat with subtle stitching and white-cream leather side bolster trim, dark charcoal headliner, open panoramic glass sunroof directly overhead showing bright clear blue sky, tall green palm tree fronds, and leafy green trees outside; soft-focus trees and sunlit buildings visible through the rear and side windows. Wearing a fitted white ribbed scoop-neck tank top, a delicate thin gold chain necklace with a small white mother-of-pearl four-leaf clover pendant, and tiny stud earrings. Chest-up framing, one arm extended slightly toward the lower-right foreground holding the phone, looking straight into the front camera lens. Warm natural afternoon sunlight streaming through the sunroof and windshield, realistic skin pores and natural texture, authentic unedited smartphone UGC car-talk video frame. Completely clean raw photograph with no text, no captions, no words, no watermarks, no icons, and no UI overlays.
+```
+</details>
+
+<details>
+<summary><b>Prompt 4 — Latina / Hispanic</b> (<code>ugc-image-1</code> · <code>9:16</code> · $0.09)</summary>
+
+```text
+Young Latina Hispanic woman in her early 20s with warm golden-olive skin, warm dark brown eyes, groomed arched brows, soft natural glam makeup, long voluminous rich dark chestnut-brown loose wavy hair parted slightly off-center cascading over both shoulders, glossy nude-pink lips slightly parted mid-sentence talking candidly to the camera. Vertical 9:16 candid front-facing iPhone selfie photograph taken inside a parked modern luxury car on a bright sunny California afternoon. Sitting in the black perforated leather front seat with subtle stitching and white-cream leather side bolster trim, dark charcoal headliner, open panoramic glass sunroof directly overhead showing bright clear blue sky, tall green palm tree fronds, and leafy green trees outside; soft-focus trees and sunlit buildings visible through the rear and side windows. Wearing a fitted white ribbed scoop-neck tank top, a delicate thin gold chain necklace with a small white mother-of-pearl four-leaf clover pendant, and tiny stud earrings. Chest-up framing, one arm extended slightly toward the lower-right foreground holding the phone, looking straight into the front camera lens. Warm natural afternoon sunlight streaming through the sunroof and windshield, realistic skin pores and natural texture, authentic unedited smartphone UGC car-talk video frame. Completely clean raw photograph with no text, no captions, no words, no watermarks, no icons, and no UI overlays.
+```
+</details>
+
+---
+
+## Price comparison: VidLab vs Kie, Higgsfield & Fal
+
+By far the cheapest API for the top models — full comparison in **[docs/pricing-comparison.md](docs/pricing-comparison.md)**, or query live anytime (no key needed) with `curl -s https://vidlab.ai/v1/compare`.
+
+### Seedance 2.5 (`seedance-2.5`) — USD per second
+
+| Platform | 480p | 720p | 1080p | Reference Video (480p / 720p / 1080p) |
+| --- | ---: | ---: | ---: | ---: |
+| **VidLab** | **$0.09** | **$0.21** | **$0.52** | **$0.059 / $0.15 / $0.34** |
+| Kie | $0.14 | $0.315 | $0.79 | $0.085 / $0.19 / $0.475 |
+| Higgsfield | $0.147 | $0.343 | $0.784 | $0.147 / $0.343 / $0.784 |
+| Fal | $0.2205 | $0.473 | $1.164 | — |
+
+### Other top models — VidLab vs other platforms
+
+| Model | Unit | **VidLab** | Kie | Higgsfield | Fal |
+| --- | --- | ---: | ---: | ---: | ---: |
+| **Seedance 2.0** (720p / 1080p) | per sec | **$0.15 / $0.40** | $0.205 / $0.51 | $0.294 / $0.588 | $0.3034 / $0.682 |
+| **Gemini Omni 1.1 Flash** (720p / 1080p) | per sec | **$0.071 / $0.071** | — | $0.147 / $0.2205 | — |
+| **Grok Imagine Video 1.5** (720p / 1080p) | per sec | **$0.07 / $0.13** | — | $0.2205 / $0.392 | $0.14 / $0.25 |
+| **Nano Banana Pro** (1K / 2K / 4K) | per image | **$0.04 / $0.04 / $0.08** | $0.09 / $0.09 / $0.12 | $0.098 / $0.098 / $0.196 | $0.15 / $0.15 / $0.30 |
+| **Nano Banana 2** (1K / 2K / 4K) | per image | **$0.03 / $0.03 / $0.04** | $0.04 / $0.06 / $0.09 | $0.0735 / $0.098 / $0.147 | $0.08 / $0.12 / $0.16 |
+| **Seedream 5.0 Pro** (2K) | per image | **$0.04** | — | $0.147 | $0.135 |
+| **GPT Image 2.5 Flare / Sunburst** (1K / 4K) | per image | **$0.02 / $0.03** | — | — | $0.2107 / $0.4003 |
+
+*(Competitor prices sourced from `GET https://vidlab.ai/v1/compare`, checked Nov 2026. Failed runs on VidLab cost `$0.00`.)*
 
 ---
 
@@ -225,6 +300,8 @@ vidlab balance
 | [`skill/SKILL.md`](skill/SKILL.md) | Bundled offline copy used by `vidlab setup` and `vidlab skill install` |
 | [`scripts/install.sh`](scripts/install.sh) | One-command installer for `@vidlab/cli` + agent skills |
 | [`.claude-plugin/`](.claude-plugin/) | Claude Code plugin & marketplace manifests |
+| [`docs/pricing-comparison.md`](docs/pricing-comparison.md) | Full side-by-side price comparison (VidLab vs Kie, Higgsfield, Fal, Sunra, Sume) from `GET https://vidlab.ai/v1/compare` |
+| [`examples/realistic-images/`](examples/realistic-images/) | Real 9:16 `ugc-image-1` output photos paired with exact prompts |
 | [`AGENTS.md`](AGENTS.md) | Direct onboarding instructions for coding agents |
 | [`test/`](test/) | Full Node test suite (`npm test`) |
 
