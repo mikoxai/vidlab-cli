@@ -93,7 +93,7 @@ Installing this repo gives your coding agent (Claude Code, Codex, Cursor, Grok B
 | --- | --- |
 | [`vidlab`](skills/vidlab/SKILL.md) | Core VidLab API & CLI skill: find models, quote prices first, upload files, generate video/image/audio, run full-video Systems, and search viral videos. |
 | [`vidlab-realistic-images`](skills/vidlab-realistic-images/SKILL.md) | Generate hyper-realistic phone-shot UGC people, product-in-hand shots, photo edits, and realistic video starting frames with **`ugc-image-1`** (`$0.09`, 4K) instead of bland/blurry frontier image models. |
-| [`vidlab-animation-frames`](skills/vidlab-animation-frames/SKILL.md) | Design high-taste Pixar-style 3D, claymation, comic, and stylized animated starting frames with character consistency, then animate them into ads. |
+| [`vidlab-animation-frames`](skills/vidlab-animation-frames/SKILL.md) | End-to-end Pixar-style 3D animation ad playbook: **`seedream-5.5`** (`$0.0192`) for hero characters, 3-panel `16:9` character sheets, locked-lighting locations, and props → **`seedance-2.5`** scene by scene (`480p` draft → `720p` final + sequel extensions). |
 | [`vidlab-ugc-video`](skills/vidlab-ugc-video/SKILL.md) | End-to-end starting-frame (`ugc-image-1`) → video pipeline using **Seedance 2.5**, **VidLab 1.5** (`vidlab-video-flash`), **Gemini Omni 1.2 Flash**, **Kling 4.0**, or `creator-ugc`. |
 
 ---
@@ -223,6 +223,7 @@ vidlab run ugc-image-1 \
 | Model | ID | Kind | Starting Price | Highlights |
 | --- | --- | --- | --- | --- |
 | **VidLab UGC Image 1** | `ugc-image-1` | Image | **$0.09 / image** | Realistic 4K phone-shot UGC people, reference images (`person`/`product`), and photo editing |
+| **Seedream 5.5** | `seedream-5.5` | Image | **$0.0192 / image** | Pixar-style 3D animation characters, 3-panel `16:9` character sheets, locations & props (up to 10 refs; 1K/1.5K `$0.0192`, 2K `$0.0336`) |
 | **VidLab 1.5** | `vidlab-video-flash` | Video | **$0.02 / sec** | Fast 10s video from prompt, start frame, or Talking Video (script + optional voice reference) |
 | **VidLab 2** | `vidlab-video-2` | Video | **$0.221 / sec** | Fast video with start/end frames, 720p/1080p, 5–15s, native audio |
 | **Seedance 2.5** | `seedance-2.5` | Video | **$0.09 / sec** | 480p ($0.09/s), 720p ($0.21/s), 1080p ($0.52/s); video input discounts |

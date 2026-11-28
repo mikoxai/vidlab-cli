@@ -22,7 +22,7 @@ npx skills add mikoxai/vidlab-cli -g -y
 
 - `skills/vidlab/SKILL.md` — Core VidLab API & CLI reference (97+ models, live price comparison vs Fal/Higgsfield/Kie, uploads, Systems, viral research).
 - `skills/vidlab-realistic-images/SKILL.md` — Realistic phone-shot UGC images & starting frames using `ugc-image-1` (`$0.09`, 4K) with 4 proven photo prompts.
-- `skills/vidlab-animation-frames/SKILL.md` — High-taste AI animation & Pixar-style starting frames and animated ads.
+- `skills/vidlab-animation-frames/SKILL.md` — End-to-end Pixar-style 3D animation workflow (`seedream-5.5` characters, 3-panel `16:9` sheets, locations with locked lighting, props → `seedance-2.5` `480p` draft → `720p` final).
 - `skills/vidlab-ugc-video/SKILL.md` — Starting-frame (`ugc-image-1`) → video pipeline (`seedance-2.5`, `vidlab-video-flash`, `gemini-omni-1.2-flash`, `kling-4.0`, `creator-ugc`).
 - `docs/pricing-comparison.md` — Full side-by-side price comparison (VidLab vs Kie, Higgsfield, Fal, Sunra, Sume) from `GET https://vidlab.ai/v1/compare`.
 - `examples/realistic-images/` — Real 9:16 `ugc-image-1` output examples.

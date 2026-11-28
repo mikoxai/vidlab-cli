@@ -36,10 +36,15 @@ test(".claude-plugin manifests are valid JSON pointing to mikoxai/vidlab-cli", (
   assert.equal(market.plugins[0].name, "vidlab");
 });
 
-test("pricing comparison doc and all 4 realistic example photos exist", () => {
+test("pricing comparison doc, animation playbook, and all 4 realistic example photos exist", () => {
   const pricing = readFileSync(path.join(ROOT, "docs/pricing-comparison.md"), "utf8");
   assert.match(pricing, /Seedance 2\.5/);
   assert.match(pricing, /100 free videos on VidLab 1\.5/i);
+  const anim = readFileSync(path.join(ROOT, "skills/vidlab-animation-frames/SKILL.md"), "utf8");
+  assert.match(anim, /seedream-5\.5/);
+  assert.match(anim, /3-panel/i);
+  assert.match(anim, /480p/);
+  assert.match(anim, /720p/);
   for (const img of [
     "start-frame-1-east-asian.jpg",
     "start-frame-2-caucasian.jpg",

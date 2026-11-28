@@ -53,7 +53,7 @@ When installed from `mikoxai/vidlab-cli`, these companion skills pair with this 
 | Skill | Use it when |
 | - | - |
 | `vidlab-realistic-images` | Generating realistic phone-shot UGC people, product-in-hand stills, photo edits, or realistic video starting frames with **`ugc-image-1`** (`$0.09`, 4K) |
-| `vidlab-animation-frames` | Designing high-taste Pixar-style 3D, claymation, comic, or anime starting frames and animated ads |
+| `vidlab-animation-frames` | End-to-end Pixar-style 3D animation workflow: **`seedream-5.5`** (`$0.0192–$0.0336`) for hero frames, 3-panel `16:9` character sheets, locked-lighting locations, and props → **`seedance-2.5`** scene by scene (`480p` draft → `720p` final) |
 | `vidlab-ugc-video` | Running the full starting-frame (`ugc-image-1`) → video pipeline with **Seedance 2.5**, **VidLab 1.5** (`vidlab-video-flash`), **Gemini Omni 1.2 Flash**, **Kling 4.0**, or `creator-ugc` |
 
 ## Quick CLI workflows
