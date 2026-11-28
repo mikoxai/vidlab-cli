@@ -1,0 +1,230 @@
+<p align="center">
+  <a href="https://vidlab.ai" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/vidlab-mark-256.png">
+      <img alt="VidLab" src=".github/assets/vidlab-mark-dark-256.png" width="88"/>
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">VidLab API CLI &amp; Agent Skill</h1>
+
+<p align="center">
+  <a href="https://github.com/mikoxai/vidlab-cli/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"></a>
+  <a href="https://www.npmjs.com/package/@vidlab/cli"><img src="https://img.shields.io/npm/v/@vidlab/cli?label=%40vidlab%2Fcli" alt="npm @vidlab/cli"></a>
+  <a href="https://github.com/mikoxai/vidlab-cli/actions/workflows/ci.yml"><img src="https://github.com/mikoxai/vidlab-cli/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D18.17-brightgreen.svg" alt="Node >=18.17">
+  <img src="https://img.shields.io/badge/dependencies-0-success.svg" alt="Zero Dependencies">
+</p>
+
+<p align="center">
+  <strong>
+    One CLI, one agent skill, one API key for 97+ AI image, video, and audio models — including VidLab UGC Image 1, VidLab 1.5, Seedance 2.5, Gemini Omni 1.2, and Kling 4.0.
+    <br />
+    Each at the lowest price. You only pay for generations that succeed.
+  </strong>
+</p>
+
+<p align="center">
+  <a href="https://vidlab.ai">Sign up</a>
+  ·
+  <a href="https://vidlab.ai/api-keys">Get API Key</a>
+  ·
+  <a href="https://vidlab.ai/models">Models &amp; Prices</a>
+  ·
+  <a href="https://docs.vidlab.ai">Docs</a>
+  ·
+  <a href="https://vidlab.ai/llms.txt">llms.txt</a>
+</p>
+
+---
+
+## Install in 30 seconds
+
+### Option 1 — One command (installs CLI + agent skill for Claude Code, Codex, Cursor & Grok Bot)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mikoxai/vidlab-cli/main/scripts/install.sh | bash
+```
+
+### Option 2 — Install the agent skill directly (`skills` CLI)
+
+```bash
+npx skills add mikoxai/vidlab-cli -g -y
+```
+
+### Option 3 — Install the CLI via npm / npx
+
+```bash
+npm install -g @vidlab/cli
+vidlab setup     # installs SKILL.md into Claude Code & Codex (~/.agents/skills) and checks your key
+vidlab login     # saves your API key safely in OS Keychain (never printed or logged)
+```
+
+Or run without installing globally:
+
+```bash
+npx @vidlab/cli setup
+npx @vidlab/cli login
+```
+
+### Option 4 — Claude Code Plugin
+
+```text
+/plugin marketplace add mikoxai/vidlab-cli
+/plugin install vidlab@vidlab-cli
+```
+
+### Option 5 — Just tell your agent
+
+Paste this into Claude Code, Grok Bot, Codex, or Cursor:
+
+```text
+Install mikoxai/vidlab-cli and add the VidLab skill from https://github.com/mikoxai/vidlab-cli to your skills folder.
+```
+
+---
+
+## Set your API key
+
+Create a key at **[vidlab.ai/api-keys](https://vidlab.ai/api-keys)** and add credit at **[vidlab.ai/credits](https://vidlab.ai/credits)**.
+
+- **Interactive (recommended):** `vidlab login` saves the key in the macOS Keychain or Linux Secret Service (or a `0600` file under `~/.config/vidlab`).
+- **Environment variable (agents & CI):** `export VIDLAB_API_KEY="vidlab_sk_..."` (`VIDLAB_API_KEY` always takes priority when set).
+- **Check it works (free):** `vidlab balance`
+
+> Never paste your API key into a chat, commit, or file. Both the CLI and the agent skill read `VIDLAB_API_KEY` from your environment or keychain only.
+
+---
+
+## Starting frame → video workflow (UGC & AI animation)
+
+Better starting frames are the fastest way to upgrade AI video quality. Generate a crisp 4K realistic frame with **`ugc-image-1`** ($0.09/image), then pipe it straight into **Seedance 2.5**, **VidLab 1.5**, **Gemini Omni 1.2**, or **Kling 4.0**. Local files passed to `--image` are uploaded automatically.
+
+```bash
+# 1. Price before you spend (free, no key needed)
+vidlab estimate ugc-image-1 --prompt "woman in her kitchen holding a skincare serum, morning window light, shot on iPhone"
+
+# 2. Generate a realistic 4K starting frame ($0.09 flat)
+vidlab run ugc-image-1 \
+  --prompt "woman in her kitchen holding a skincare serum, morning window light, shot on iPhone" \
+  --aspect-ratio 9:16 --max-price 0.10 --wait --out start-frame.png
+
+# 3. Animate the starting frame with Seedance 2.5 (or vidlab-video-flash / gemini-omni-1.2-flash / kling-4.0)
+vidlab run seedance-2.5 \
+  --prompt "she holds the serum toward the lens, smiles naturally, subtle handheld phone motion" \
+  --image ./start-frame.png --duration 5 --resolution 720p --max-price 1.20 --wait --out ad.mp4
+```
+
+You can also pass person and product photos to `ugc-image-1`:
+
+```bash
+vidlab run ugc-image-1 \
+  --prompt "she holds the bottle beside her cheek in a bright bathroom" \
+  --image ./person.jpg --image ./product.png \
+  --param image_roles='["person","product"]' \
+  --aspect-ratio 9:16 --wait --out ugc-frame.png
+```
+
+---
+
+## Featured models & live prices
+
+97+ video, image, audio, and upscale models behind one key. Prices below are live snapshots — always run `vidlab models` or `vidlab estimate` for current pricing.
+
+| Model | ID | Kind | Starting Price | Highlights |
+| --- | --- | --- | --- | --- |
+| **VidLab UGC Image 1** | `ugc-image-1` | Image | **$0.09 / image** | Realistic 4K phone-shot UGC people, reference images (`person`/`product`), and photo editing |
+| **VidLab 1.5** | `vidlab-video-flash` | Video | **$0.02 / sec** | Fast 10s video from prompt, start frame, or Talking Video (script + optional voice reference) |
+| **VidLab 2** | `vidlab-video-2` | Video | **$0.221 / sec** | Fast video with start/end frames, 720p/1080p, 5–15s, native audio |
+| **Seedance 2.5** | `seedance-2.5` | Video | **$0.09 / sec** | 480p ($0.09/s), 720p ($0.21/s), 1080p ($0.52/s); video input discounts |
+| **Seedance 2.5 Flash** | `seedance-2.5-flash` | Video | **$0.085 / sec** | Fast Seedance 2.5 at 480p ($0.085/s) and 720p ($0.185/s) |
+| **Gemini Omni 1.2 Flash** | `gemini-omni-1.2-flash` | Video | **$0.019 / sec** | 360p ($0.019/s), 720p ($0.044/s), 1080p ($0.049/s), 4K ($0.10/s) |
+| **Kling 4.0** | `kling-4.0` | Video | **$0.135 / sec** | 720p ($0.135/s), 1080p ($0.20/s); video-input routes from $0.08/s |
+| **Kling 3.0** | `kling-3.0` | Video | **$0.09 / sec** | 720p ($0.09/s), 1080p ($0.12/s), 4K ($0.42/s), optional audio |
+
+Explore every model from the shell:
+
+```bash
+vidlab models                                 # all 97+ models
+vidlab models --kind image                    # image models
+vidlab models --kind video --search seedance  # filter by name
+vidlab model ugc-image-1                      # exact input params and prices
+```
+
+---
+
+## CLI commands
+
+```bash
+# Discover & price (free, no key needed)
+vidlab models --kind video --search seedance
+vidlab model seedance-2.5
+vidlab estimate seedance-2.5 --prompt "a red fox in snow" --duration 5 --resolution 720p
+
+# Generate & download
+vidlab run seedance-2.5 --prompt "a red fox in snow" --duration 5 --resolution 720p --max-price 2 --wait --out fox.mp4
+vidlab get gen_... --wait --out fox.mp4
+vidlab upload ./photo.png                     # prints hosted URL (--image ./file does this automatically)
+
+# Full-video Systems (end-to-end ads with checkpoints)
+vidlab systems
+vidlab system run creator-ugc "A creator demos my sleep gummies" --image ./bottle.png --wait
+vidlab system reply srun_... "Make the hook punchier." --wait
+vidlab system approve srun_... --wait         # approve checkpoint (--all to finish without stopping)
+vidlab system wait srun_... --out ad.mp4
+vidlab system cancel srun_...
+
+# Agent skill & account
+vidlab setup                                  # install skill for Claude Code & Codex + check key
+vidlab skill install --dir ./my-skills        # install SKILL.md into any custom folder
+vidlab skill print                            # print SKILL.md to stdout
+vidlab login
+vidlab logout
+vidlab balance
+```
+
+---
+
+## Built for coding agents & scripts
+
+- **`--json` on every command** outputs one clean JSON document on stdout, including errors: `{"error": {"code", "message", "status", "hint"}}`.
+- **Safe retries:** `vidlab run` always attaches an `Idempotency-Key` (or uses `--idempotency-key`), so retries never double-charge.
+- **Hard spend cap:** `--max-price <usd>` maps to `max_cost_usd` — routes above your cap are skipped before anything is held.
+- **Pay only for success:** Failed generations cost `$0.00`.
+- **Predictable exit codes:**
+  - `0` — succeeded
+  - `1` — API or network error
+  - `2` — usage / validation error
+  - `3` — generation or run failed
+  - `4` — still running when `--wait` timed out (`--timeout`)
+  - `5` — system run is waiting for your reply or checkpoint approval
+
+---
+
+## What's in this repository
+
+| Path | Description |
+| --- | --- |
+| [`bin/vidlab.mjs`](bin/vidlab.mjs) | Executable `vidlab` entrypoint (Node 18.17+, zero dependencies) |
+| [`lib/`](lib/) | CLI implementation (`commands`, `client`, `setup`, `systems`, `credentials`, `args`) |
+| [`skills/vidlab/SKILL.md`](skills/vidlab/SKILL.md) | Agent skill discovered by `npx skills add mikoxai/vidlab-cli` and Claude Code plugins |
+| [`skill/SKILL.md`](skill/SKILL.md) | Bundled offline copy used by `vidlab setup` and `vidlab skill install` |
+| [`scripts/install.sh`](scripts/install.sh) | One-command installer for `@vidlab/cli` + agent skills |
+| [`.claude-plugin/`](.claude-plugin/) | Claude Code plugin & marketplace manifests |
+| [`AGENTS.md`](AGENTS.md) | Direct onboarding instructions for coding agents |
+| [`test/`](test/) | Full Node test suite (`npm test`) |
+
+---
+
+## Development & testing
+
+```bash
+git clone https://github.com/mikoxai/vidlab-cli.git
+cd vidlab-cli
+npm test
+```
+
+## License
+
+[MIT](LICENSE). Model names belong to their respective makers.

@@ -1,0 +1,23 @@
+{
+  "name": "vidlab",
+  "version": "0.2.0",
+  "description": "The VidLab API CLI and Agent Skill: one API key for 97+ AI image, video, and audio models including VidLab UGC Image 1, VidLab 1.5, Seedance 2.5, Gemini Omni 1.2, and Kling 4.0.",
+  "author": {
+    "name": "VidLab",
+    "email": "support@vidlab.ai"
+  },
+  "homepage": "https://vidlab.ai",
+  "repository": "https://github.com/mikoxai/vidlab-cli",
+  "license": "MIT",
+  "keywords": [
+    "vidlab",
+    "cli",
+    "ai-video",
+    "ai-images",
+    "ugc",
+    "seedance",
+    "kling",
+    "gemini-omni",
+    "agent-skill"
+  ]
+}

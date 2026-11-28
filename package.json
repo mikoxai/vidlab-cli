@@ -1,0 +1,48 @@
+{
+  "name": "@vidlab/cli",
+  "version": "0.2.0",
+  "description": "The VidLab API from your shell and coding agent: one key for 97+ AI image, video and audio models, each at the lowest price. Pay only for successful runs. --json on every command.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "bin": {
+    "vidlab": "./bin/vidlab.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "skill",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "vidlab",
+    "cli",
+    "ai",
+    "video generation",
+    "image generation",
+    "ugc",
+    "seedance",
+    "kling",
+    "gemini-omni",
+    "claude-code",
+    "agent-skills",
+    "agents"
+  ],
+  "homepage": "https://vidlab.ai",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepack": "node scripts/sync-skill.mjs"
+  },
+  "bugs": {
+    "url": "https://github.com/mikoxai/vidlab-cli/issues",
+    "email": "support@vidlab.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikoxai/vidlab-cli.git"
+  }
+}
